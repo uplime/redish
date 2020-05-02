@@ -28,6 +28,6 @@ fi
 ###
 
 while get_cmd line; do
-  parse_cmd redis_cmd "$line"
-  redis_send "$redis_cmd"
+  parse_cmd redis_cmd redis_line "$line"
+  redis_send "$redis_line"
 done
