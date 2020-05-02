@@ -5,3 +5,8 @@ build_prompt() {
     printf '%s:%d> ' "$host" "$port"
   fi
 }
+
+cleanup() {
+  exec {sock}<&-
+  printf '\n'
+}

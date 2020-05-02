@@ -18,10 +18,16 @@ if (( $# )); then
 fi
 
 ###
-# library
+# load library
 ###
 
 . "${REDISH_LIB_PATH:-.}"/redi.sh
+
+###
+# cleanup on exit
+###
+
+trap cleanup EXIT
 
 ###
 # driver
