@@ -30,4 +30,11 @@ fi
 while get_cmd line; do
   parse_cmd redis_cmd redis_line "$line"
   redis_send "$redis_line"
+
+  lines_left=1
+  bulk=0 arr=0
+
+  while (( lines_left )) && redis_recv line; do
+    parse_res "$line"
+  done
 done
