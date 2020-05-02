@@ -25,6 +25,10 @@ parse_res() {
 parse_simple() {
   (( lines_left -= 1 ))
   printf '%s\n' "${1:1}"
+
+  if [[ ${redis_cmd[0]} = SELECT && ${1:1} = OK ]]; then
+    table=${redis_cmd[1]}
+  fi
 }
 
 parse_int() {

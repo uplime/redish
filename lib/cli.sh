@@ -6,10 +6,9 @@ get_cmd() {
 
 parse_cmd() {
   local cmd=( ) arg
-  declare -n cmd_sent=$1
-  declare -n serialized=$2
+  declare -n serialized=$1
 
-  route_cmd "$3"
+  route_cmd "$2"
 
   serialized=*${#cmd[@]}$'\r\n'
 
@@ -56,9 +55,10 @@ parse_word() {
   done
 
   if ! (( ${#cmd[@]} )); then
-    cmd_sent=${arg^^}
-    cmd+=( "\$${#arg}"$'\r\n'"$cmd_sent"$'\r\n' )
+    redis_cmd=( "${arg^^}" )
+    cmd=( "\$${#arg}"$'\r\n'"${arg^^}"$'\r\n' )
   else
+    redis_cmd+=( "$arg" )
     cmd+=( "\$${#arg}"$'\r\n'"$arg"$'\r\n' )
   fi
 

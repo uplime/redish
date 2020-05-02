@@ -28,7 +28,14 @@ fi
 ###
 
 while get_cmd line; do
-  parse_cmd redis_cmd redis_line "$line"
+  redis_cmd=( )
+
+  parse_cmd redis_line "$line"
+
+  if [[ ${redis_cmd[0]} = EXIT ]]; then
+    exit 0
+  fi
+
   redis_send "$redis_line"
 
   lines_left=1
